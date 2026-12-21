@@ -1,3 +1,4 @@
+
 name: Build Flutter APK
 
 on:
@@ -20,13 +21,15 @@ jobs:
           channel: stable
 
       - name: Install Dependencies
+        working-directory: ./Expense_Tracker
         run: flutter pub get
 
       - name: Build APK
+        working-directory: ./Expense_Tracker
         run: flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: Expense_Tracker/build/app/outputs/flutter-apk/app-release.apk
