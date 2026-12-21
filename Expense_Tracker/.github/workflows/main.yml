@@ -1,5 +1,5 @@
 
-name: Build Flutter APK
+name: Find Flutter Project and Build APK
 
 on:
   workflow_dispatch:
@@ -14,6 +14,15 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+
+      - name: Show Repository Files
+        run: |
+          echo "Current directory:"
+          pwd
+          echo "Repository files:"
+          ls -la
+          echo "Searching for pubspec.yaml:"
+          find . -name pubspec.yaml -not -path "*/.dart_tool/*"
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
